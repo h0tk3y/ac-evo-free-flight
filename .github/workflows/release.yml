@@ -56,13 +56,31 @@ jobs:
           name: windows-x64
 
       - name: Verify and publish release
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected vMAJOR.MINOR.PATCH"; exit 1; }
-          sha256sum --check FreeFlight-win-x64.zip.sha256
+          tr -d '\r' < FreeFlight-win-x64.zip.sha256 | sha256sum --check -
+          repo="$GITHUB_SERVER_URL/$GH_REPO"
+          zip_hash=$(sha256sum FreeFlight-win-x64.zip | cut -d' ' -f1)
+          exe_hash=$(unzip -p FreeFlight-win-x64.zip FreeFlight.exe | sha256sum | cut -d' ' -f1)
+          cat > notes.md <<EOF
+          [Download Free Flight for Windows x64]($repo/releases/download/$TAG/FreeFlight-win-x64.zip)
+
+          Extract the ZIP and run **FreeFlight.exe** after entering Free Roam. [Supported EVO build and instructions]($repo/blob/$GITHUB_SHA/README.md)
+
+          ## Verify the build
+
+          [GitHub Actions]($repo/actions/runs/$GITHUB_RUN_ID) compiled [FreeFlight.cpp]($repo/blob/$GITHUB_SHA/FreeFlight.cpp) on Windows from [commit ${GITHUB_SHA:0:7}]($repo/commit/$GITHUB_SHA) and packaged the resulting executable. [View the workflow]($repo/blob/$GITHUB_SHA/.github/workflows/release.yml)
+
+          | File | SHA-256 |
+          | --- | --- |
+          | FreeFlight-win-x64.zip | \`$zip_hash\` |
+          | FreeFlight.exe | \`$exe_hash\` |
+          EOF
           gh release create "$TAG" --verify-tag --title "Free Flight $TAG" \
-            --notes "Download **FreeFlight-win-x64.zip**, extract it, and run FreeFlight.exe after entering Free Roam. [Supported EVO build and instructions](https://github.com/$GH_REPO/blob/$TAG/README.md)." \
+            --notes-file notes.md \
             FreeFlight-win-x64.zip FreeFlight-win-x64.zip.sha256

@@ -23,6 +23,6 @@ try {
     } finally { $stream.Dispose() }
 
     $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-    "$hash  $name" | Set-Content -Encoding ascii -Path "$zip.sha256"
+    "$hash  $name`n" | Set-Content -NoNewline -Encoding ascii -Path "$zip.sha256"
     Write-Output "Packaged $name ($hash)"
 } finally { Pop-Location }

@@ -4,6 +4,8 @@ Fly past the 50 m limit in Assetto Corsa EVO’s **Free Roam** mode. Free Flight
 
 **[Download FreeFlight for Windows x64](https://github.com/h0tk3y/ac-evo-free-flight/releases/latest/download/FreeFlight-win-x64.zip)** · [All releases and checksums](https://github.com/h0tk3y/ac-evo-free-flight/releases)
 
+GitHub Actions builds the executable from source on Windows. The [release notes](https://github.com/h0tk3y/ac-evo-free-flight/releases/latest) link to the exact commit and build log. To verify the extracted file, run `Get-FileHash .\FreeFlight.exe` in PowerShell and compare the SHA-256 with the one listed for the EXE.
+
 **Supported game version** — EVO 0.10.2+release.122, Steam build `27449094`. Free Flight checks the exact game executable and stops on other builds.
 
 ![The F7 camera looking down on fields and a village in the Eifel, 4.78 km from the car in multiplayer](evidence/multiplayer-4784m.jpg)
