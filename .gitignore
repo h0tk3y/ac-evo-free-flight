@@ -1,0 +1,6 @@
+/scratch/
+/build/
+/dist/
+/*.zip
+/release/
+/.vs/
