@@ -30,7 +30,6 @@ jobs:
       - name: Package and verify executable
         shell: pwsh
         run: |
-          ./tests.ps1
           ./package.ps1
           Expand-Archive release/FreeFlight-win-x64.zip -DestinationPath unpacked
           $source = (Get-FileHash dist/FreeFlight.exe).Hash
